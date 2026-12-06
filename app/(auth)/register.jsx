@@ -7,11 +7,31 @@ import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import ThemedButton from '../../components/ThemedButton'
 
+import { ID } from 'react-native-appwrite'
+import { account } from '../../lib/appwrite'
+
 const Register = () => {
 
-  const handleSubmit = async () => {
-    console.log('register form submitted')
+const handleSubmit = async () => {
+  try {
+    await account.create({
+      userId: ID.unique(),
+      email: 'prueba@test.com',
+      password: 'password123',
+    })
+    console.log('Usuario creado')
+
+    await account.createEmailPasswordSession({
+      email: 'prueba@test.com',
+      password: 'password123',
+    })
+
+    const user = await account.get()
+    console.log('Sesión iniciada:', user.email)
+  } catch (error) {
+    console.log('Error:', error.message)
   }
+}
 
   return (
     <ThemedView style={styles.container}>
