@@ -7,13 +7,20 @@ import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import ThemedButton from '../../components/ThemedButton'
 import ThemedTextInput from "../../components/ThemedTextInput"
+import { useUser } from '../../hooks/useUser.jsx'
 
 const Login = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
+  const { login } = useUser()
+
   const handleSubmit = async () => {
-    console.log('login form submitted: ', email, password)
+    try {
+      await login(email, password)
+    } catch(error){
+
+    }
   }
 
   return (
