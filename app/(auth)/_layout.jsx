@@ -1,6 +1,7 @@
 import { Stack } from "expo-router"
 import { StatusBar } from "react-native"
-import { useUser } from "../../hooks/useUser.jsx"
+import { useUser } from "../../hooks/useUser.jsx" 
+import GuestOnly from "../../components/auth/GuestOnly.jsx"
 
 export default function AuthLayout() {
 
@@ -8,11 +9,11 @@ export default function AuthLayout() {
   console.log(user)
 
   return (
-    <>
+    <GuestOnly>
       <StatusBar style="auto" />
       <Stack 
         screenOptions={{ headerShown: false, animation: "none" }} 
       />
-    </>
+    </GuestOnly>
   )
 }
