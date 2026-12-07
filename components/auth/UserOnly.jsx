@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useUser } from "../../hooks/useUser.jsx";
+import { useUser } from "../../hooks/useUser.js";
 import { useEffect } from "react";
 import ThemedLoader from '../ThemedLoader.jsx'
 

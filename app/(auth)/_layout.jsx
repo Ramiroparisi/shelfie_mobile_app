@@ -1,6 +1,6 @@
 import { Stack } from "expo-router"
 import { StatusBar } from "react-native"
-import { useUser } from "../../hooks/useUser.jsx" 
+import { useUser } from "../../hooks/useUser.js" 
 import GuestOnly from "../../components/auth/GuestOnly.jsx"
 
 export default function AuthLayout() {

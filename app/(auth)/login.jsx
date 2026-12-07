@@ -1,28 +1,28 @@
-import { StyleSheet, Text, Keyboard, TouchableWithoutFeedback, TextInput } from 'react-native'
+import { StyleSheet, Text, Keyboard, TouchableWithoutFeedback} from 'react-native'
 import { Link } from 'expo-router'
 import { useState } from 'react'
-import { Colors } from '../../constants/Colors.js'
+import { useUser } from '../../hooks/useUser'
 
 import ThemedView from '../../components/ThemedView'
 import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import ThemedButton from '../../components/ThemedButton'
 import ThemedTextInput from "../../components/ThemedTextInput"
-import { useUser } from '../../hooks/useUser.jsx'
+import { Colors } from '../../constants/Colors'
 
 const Login = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [error, setError] = useState(null)
+  const [error, setError] = useState()
 
-  const { login } = useUser()
+  const { user, login } = useUser()
 
   const handleSubmit = async () => {
     setError(null)
 
     try {
       await login(email, password)
-    } catch(error){
+    } catch (error) {
       setError(error.message)
     }
   }
@@ -59,7 +59,7 @@ const Login = () => {
         </ThemedButton>
 
         <Spacer />
-        {error && <Text style={styles.error}> {error}</Text>}
+        {error && <Text style={styles.error}>{error}</Text>}
 
         <Spacer height={100} />
         <Link href="/register" replace>
@@ -67,6 +67,7 @@ const Login = () => {
             Register instead
           </ThemedText>
         </Link>
+
 
       </ThemedView>
     </TouchableWithoutFeedback>

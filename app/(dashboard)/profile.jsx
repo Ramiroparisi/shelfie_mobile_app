@@ -3,7 +3,7 @@ import { StyleSheet, Text } from 'react-native'
 import Spacer from "../../components/Spacer"
 import ThemedText from "../../components/ThemedText"
 import ThemedView from "../../components/ThemedView"
-import { useUser } from '../../hooks/useUser.jsx'
+import { useUser } from '../../hooks/useUser.js'
 import ThemedButton from '../../components/ThemedButton.jsx'
 
 const Profile = () => {
