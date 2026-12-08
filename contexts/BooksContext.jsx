@@ -1,32 +1,33 @@
-import { createContext, useEffect, useState } from "react";
-import {databases, client} from '../lib/appwrite.js'
-import {ID, Permission, Query, Role} from 'react-native-appwrite'
-import {useUser} from '../hooks/useUser.js'
+import { createContext, useEffect, useState } from "react"
+import { databases, client } from "../lib/appwrite"
+import { ID, Permission, Query, Role } from "react-native-appwrite"
+import { useUser } from "../hooks/useUser"
 
 const DATABASE_ID = "6b17189a00295ec6a90e"
 const COLLECTION_ID = "6b1718ba0019ec30a5fd"
 
 export const BooksContext = createContext()
 
-export function BooksProvider ({ children}) {
+export function BooksProvider({children}) {
   const [books, setBooks] = useState([])
   const { user } = useUser()
 
-  async function fetchBooks(){
+  async function fetchBooks() {
     try {
       const response = await databases.listDocuments(
-        DATABASE_ID,
+        DATABASE_ID, 
         COLLECTION_ID,
         [
           Query.equal('userId', user.$id)
         ]
       )
+
       setBooks(response.documents)
       console.log(response.documents)
-    }catch (error){
+    } catch (error) {
       console.error(error.message)
     }
-  } //Me traigo todos los libros del usuario logueado, esa es la regla de negocio. No puedo ver libros ajenos.
+  }
 
   async function fetchBookById(id) {
     try {
@@ -60,15 +61,19 @@ export function BooksProvider ({ children}) {
     }
   }
 
-  async function deleteBook(id){
+  async function deleteBook(id) {
     try {
-
-    }catch (error){
-      console.error(error.message)
+      await databases.deleteDocument(
+        DATABASE_ID,
+        COLLECTION_ID,
+        id,
+      )
+    } catch (error) {
+      console.log(error.message)
     }
   }
 
-    useEffect(() => {
+  useEffect(() => {
     let unsubscribe
     const channel = `databases.${DATABASE_ID}.collections.${COLLECTION_ID}.documents`
 
@@ -98,9 +103,9 @@ export function BooksProvider ({ children}) {
 
   }, [user])
 
-  return(
-    <BooksContext.Provider
-      value = {{books, fetchBooks, fetchBookById, createBook, deleteBook}}
+  return (
+    <BooksContext.Provider 
+      value={{ books, fetchBooks, fetchBookById, createBook, deleteBook }}
     >
       {children}
     </BooksContext.Provider>
