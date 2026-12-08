@@ -28,11 +28,17 @@ export function BooksProvider ({ children}) {
     }
   } //Me traigo todos los libros del usuario logueado, esa es la regla de negocio. No puedo ver libros ajenos.
 
-  async function fetchBooksById(id){
+  async function fetchBookById(id) {
     try {
+      const response = await databases.getDocument(
+        DATABASE_ID,
+        COLLECTION_ID,
+        id
+      )
 
-    }catch (error){
-      console.error(error.message)
+      return response
+    } catch (error) {
+      console.log(error.message)
     }
   }
 
@@ -94,7 +100,7 @@ export function BooksProvider ({ children}) {
 
   return(
     <BooksContext.Provider
-      value = {{books, fetchBooks, fetchBooksById, createBook, deleteBook}}
+      value = {{books, fetchBooks, fetchBookById, createBook, deleteBook}}
     >
       {children}
     </BooksContext.Provider>
