@@ -1,6 +1,6 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import {databases} from '../lib/appwrite.js'
-import {ID, Permission, Role} from 'react-native-appwrite'
+import {ID, Permission, Query, Role} from 'react-native-appwrite'
 import {useUser} from '../hooks/useUser.js'
 
 const DATABASE_ID = "6b17189a00295ec6a90e"
@@ -14,11 +14,19 @@ export function BooksProvider ({ children}) {
 
   async function fetchBooks(){
     try {
-
+      const response = await databases.listDocuments(
+        DATABASE_ID,
+        COLLECTION_ID,
+        [
+          Query.equal('userId', user.$id)
+        ]
+      )
+      setBooks(response.documents)
+      console.log(response.documents)
     }catch (error){
       console.error(error.message)
     }
-  }
+  } //Me traigo todos los libros del usuario logueado, esa es la regla de negocio. No puedo ver libros ajenos.
 
   async function fetchBooksById(id){
     try {
@@ -53,6 +61,14 @@ export function BooksProvider ({ children}) {
       console.error(error.message)
     }
   }
+
+  useEffect(() => {
+    if (user) {
+      fetchBooks()
+    }else{
+      setBooks([])
+    }
+  }, [user])
 
   return(
     <BooksContext.Provider
